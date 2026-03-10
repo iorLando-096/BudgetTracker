@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="body-div">
+
+        <!-- HEADER -->
+        <section class="sect1">
+            <div class="first-div">
+                <div class="budget">
+                    <h1><i class="fa-solid fa-wallet"></i> Budget Tracker</h1>
+                    <p id="current-date"></p>
+                </div>
+
+                <div class="holder">
+                    <div class="box">
+                        <div class="box1">Total Income</div>
+                        <hr>
+                        <div class="box2" id="total-income">₦0</div>
+                    </div>
+
+                    <div class="box">
+                        <div class="box1">Total Expenses</div>
+                        <hr>
+                        <div id="total-expenses">₦0</div>
+                    </div>
+
+                    <div class="box">
+                        <div class="box1">Balance</div>
+                        <hr>
+                        <div class="box4" id="balance">₦0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMS -->
+        <section class="form-sect">
+
+            <div class="div">
+                <form class="form1" id="addIncomeBtn">
+                    <h4>Add Income</h4>
+
+                    <input type="text" placeholder="Description" required id="displayIncome" pattern="[A-Za-z\s]+"">
+
+                    <input type=" number" placeholder="Amount ₦" required id="incomeAmount">
+
+                    <button class="btn-btn">Add Income</button>
+                </form>
+            </div>
+
+
+
+            <div class="div">
+                <form class="form2" id="addExpensesBtn">
+                    <h4>Add Expense</h4>
+
+                    <input type="text" placeholder="Description" required id="displayExpenses" pattern="[A-Za-z\s]+"">
+
+                    <input type=" number" placeholder="Amount ₦" required id="ExpensesAmount">
+
+                    <button class="btn-btn">Add Expense</button>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- LIST SECTION -->
+        <section class="list-sect">
+
+            <div class="div-div" id="income-list">
+                <h3>Income List</h3>
+                <hr>
+                <div id="display-incomeList"></div>
+            </div>
+
+            <div class="div-div" id="expense-list">
+                <h3>Expenses List</h3>
+                <hr>
+                <div id="display-ExpensesList"></div>
+            </div>
+
+        </section>
+
+        <!-- MONTHLY SUMMARY -->
+        <section class="monthly-summary">
+
+            <div>
+                <h3>Monthly Summary</h3>
+                <hr style="width: 80%;">
+
+                <div>
+                    <h4>Total Income</h4>
+                    <hr style="width: 80%;">
+                    <h4 id="summary-income">₦0</h4>
+                </div>
+
+                <hr style="width: 80%;">
+
+                <div>
+                    <h4>Total Expenses</h4>
+                    <hr style="width: 80%;">
+                    <h4 id="summary-expense">₦0</h4>
+                </div>
+
+                <hr style="width: 80%;">
+            </div>
+
+            <div>
+                <div class="chart-container">
+                    <canvas id="myChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- IMPORTANT: Chart.js must load BEFORE your JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./Tracker.js"></script>
+
+</body>
+
+</html>
